@@ -52,35 +52,3 @@ class HogwartsData(BaseModel):
     care_of_magical_creatures: float | None = None
     charms: float | None = None
     flying: float | None = None
-
-if __name__ == "__main__":
-    # Example usage: Load the dataset and parse it into a list of HogwartsData instances.
-    records: List[HogwartsData] = []
-    for _, row in data.iterrows():
-        try:
-            record = HogwartsData(
-                index=row["Index"],
-                hogwarts_house=row.get("Hogwarts House"),
-                first_name=row["First Name"],
-                last_name=row["Last Name"],
-                birthday=row["Birthday"],
-                best_hand=row["Best Hand"],
-                arithmancy=row.get("Arithmancy"),
-                astronomy=row.get("Astronomy"),
-                herbology=row.get("Herbology"),
-                defense_against_the_dark_arts=row.get("Defense Against the Dark Arts"),
-                divination=row.get("Divination"),
-                muggle_studies=row.get("Muggle Studies"),
-                ancient_runes=row.get("Ancient Runes"),
-                history_of_magic=row.get("History of Magic"),
-                transfiguration=row.get("Transfiguration"),
-                potions=row.get("Potions"),
-                care_of_magical_creatures=row.get("Care of Magical Creatures"),
-                charms=row.get("Charms"),
-                flying=row.get("Flying")
-        )
-        # append the validated record to the list
-        records.append(record)
-        except Exception as e:
-            print(f"Error parsing row {row['Index']}: {e}")
-            exit(1)
