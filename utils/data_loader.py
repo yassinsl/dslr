@@ -1,8 +1,8 @@
 from  pydantic import BaseModel
-import pandas as pd
 from typing import List, Optional
+import pandas as pd
 
-data = pd.read_csv("../datasets/dataset_train.csv")
+
 
 class HogwartsData(BaseModel):
     """Data model representing a student record from the Hogwarts House classification dataset.
@@ -52,3 +52,19 @@ class HogwartsData(BaseModel):
     care_of_magical_creatures: float | None = None
     charms: float | None = None
     flying: float | None = None
+
+def load_dataset(path: str) -> pd.DataFrame:
+    """Read a CSV file and check it is usable. Raises ValueError with a clear message."""
+    try:
+        df = pd.read_csv(path)
+    except FileNotFoundError:
+        raise ValueError(f"file not found: {path}") from None
+    except IsADirectoryError:
+        raise ValueError(f"{path} is a directory") from None
+    except PermissionError:
+        raise ValueError(f"permission denied: {path}") from None
+    except pd.errors.EmptyDataError:
+        raise ValueError(f"{path} is empty") from None
+    if df.empty:
+        raise ValueError(f"{path} has no rows")
+    return df
