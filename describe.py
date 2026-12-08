@@ -11,7 +11,6 @@ from utils.data_loader import HogwartsData, load_dataset
 from typing import List
 import sys
 
-
 def main(argv: List[str]) -> None:
     """Load the dataset given on the command line and parse it into HogwartsData records."""
     if len(argv) != 2:
@@ -27,7 +26,6 @@ def main(argv: List[str]) -> None:
     except ValueError as e:
         print(f"Error: {e}", file=sys.stderr)
         sys.exit(1)
-
 
 if __name__ == "__main__":
     main(sys.argv)
